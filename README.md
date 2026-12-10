@@ -169,7 +169,7 @@ All error responses use a consistent JSON format:
 
 | Returns List (Filter & Search) | Step 1 (KRA PIN Validation) | Step 3 (PAYE Breakdown) | Submitted (Read-Only) |
 |---|---|---|---|
-| ![Returns List](paye-return-helper/docs/screenshots/01_returns_list.png) | ![Step 1 Details](paye-return-helper/docs/screenshots/02_step1_validation.png) | ![Step 3 Summary](paye-return-helper/docs/screenshots/03_step3_summary.png) | ![Submitted Detail](paye-return-helper/docs/screenshots/04_submitted_readonly.png) |
+| <img src="paye-return-helper/docs/screenshots/01_returns_list.png" alt="Returns List" width="160" height="327"> | <img src="paye-return-helper/docs/screenshots/02_step1_validation.png" alt="Step 1 Details" width="160" height="327"> | <img src="paye-return-helper/docs/screenshots/03_step3_summary.png" alt="Step 3 Summary" width="160" height="327"> | <img src="paye-return-helper/docs/screenshots/04_submitted_readonly.png" alt="Submitted Detail" width="160" height="327"> |
 
 ---
 
