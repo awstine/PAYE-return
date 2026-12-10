@@ -1,4 +1,4 @@
-# PAYE Return Helper (Track A: Application Development)
+# PAYE Return Helper
 
 A monthly PAYE return helper built with a **Python (FastAPI + SQLite)** backend API and a **Flutter** mobile app. Users can prepare a return in a 3-step flow, save drafts at any step, search and filter saved returns, and submit returns as immutable read-only records.
 
@@ -166,8 +166,6 @@ All error responses use a consistent JSON format:
 ---
 
 ## Screenshots
-
-> Add 3–5 screenshots from your Android emulator or physical phone into `docs/screenshots/` before submitting, then confirm the filenames match below.
 
 | Returns List (Filter & Search) | Step 1 (KRA PIN Validation) | Step 3 (PAYE Breakdown) | Submitted (Read-Only) |
 |---|---|---|---|
