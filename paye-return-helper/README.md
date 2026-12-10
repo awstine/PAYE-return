@@ -169,7 +169,7 @@ All error responses use a consistent JSON format:
 
 | Returns List (Filter & Search) | Step 1 (KRA PIN Validation) | Step 3 (PAYE Breakdown) | Submitted (Read-Only) |
 |---|---|---|---|
-| ![Returns List](docs/screenshots/Screenshot%202026-12-10%20145742.png) | ![Step 1 Details](docs/screenshots/Screenshot%202026-12-10%20145702.png) | ![Step 3 Summary](docs/screenshots/Screenshot%202026-12-10%20151214.png) | ![Submitted Detail](docs/screenshots/Screenshot%202026-12-10%20145644.png) |
+| ![Returns List](docs/screenshots/01_returns_list.png) | ![Step 1 Details](docs/screenshots/02_step1_validation.png) | ![Step 3 Summary](docs/screenshots/03_step3_summary.png) | ![Submitted Detail](docs/screenshots/04_submitted_readonly.png) |
 
 ---
 

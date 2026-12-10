@@ -55,7 +55,7 @@ paye-return-helper/
 #### macOS / Linux
 
 ```bash
-cd backend
+cd paye-return-helper/backend
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -67,7 +67,7 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 From the repository root, use Python 3.12 (or another supported version):
 
 ```powershell
-cd backend
+cd paye-return-helper\backend
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
@@ -75,7 +75,7 @@ py -3.12 -m venv .venv
 
 - API base URL on your machine: `http://localhost:8000`
 - Interactive API docs (Swagger UI): `http://localhost:8000/docs`
-- SQLite database file (`backend/paye_returns.db`) is created automatically on startup.
+- SQLite database file (`paye-return-helper/backend/paye_returns.db`) is created automatically on startup.
 
 > Binding to `--host 0.0.0.0` is important so both an Android emulator and a physical Android phone on the same Wi-Fi network can reach the API.
 
@@ -84,14 +84,14 @@ py -3.12 -m venv .venv
 The Android project files are included in the repository. From the repository root, fetch packages and run the app:
 
 ```bash
-cd mobile
+cd paye-return-helper/mobile
 flutter pub get
 flutter run
 ```
 
 #### Pointing the App at the Backend API
 
-The API URL is configured in one place (`mobile/lib/config.dart`) and defaults to `http://10.0.2.2:8000`:
+The API URL is configured in one place (`paye-return-helper/mobile/lib/config.dart`) and defaults to `http://10.0.2.2:8000`:
 
 - **Android Emulator:**
   ```bash
@@ -120,19 +120,19 @@ From the repository root, use the script for your shell:
 **macOS / Linux / Git Bash**
 
 ```bash
-./run_tests.sh
+bash ./paye-return-helper/run_tests.sh
 ```
 
 **Windows PowerShell**
 
 ```powershell
-.\run_tests.ps1
+.\paye-return-helper\run_tests.ps1
 ```
 
 This runs:
-1. All backend unit tests (`backend/tests/test_tax_calculator.py` — 4 golden examples, exact tax band boundaries, NSSF cap, SHIF minimum, `ROUND_HALF_UP` rounding, invalid input rejection).
-2. All backend API integration tests (`backend/tests/test_api.py` — `/calculate`, partial drafts, filter & search, validation error responses, submission flow, and `409 Conflict` immutability checks on Submitted returns).
-3. All Flutter unit and widget tests (`mobile/test/validators_test.dart`, `mobile/test/widget_test.dart`) whenever `flutter` is installed in `PATH`.
+1. All backend unit tests (`paye-return-helper/backend/tests/test_tax_calculator.py` — 4 golden examples, exact tax band boundaries, NSSF cap, SHIF minimum, `ROUND_HALF_UP` rounding, invalid input rejection).
+2. All backend API integration tests (`paye-return-helper/backend/tests/test_api.py` — `/calculate`, partial drafts, filter & search, validation error responses, submission flow, and `409 Conflict` immutability checks on Submitted returns).
+3. All Flutter unit and widget tests (`paye-return-helper/mobile/test/validators_test.dart`, `paye-return-helper/mobile/test/widget_test.dart`) whenever `flutter` is installed in `PATH`.
 
 ---
 
@@ -169,13 +169,13 @@ All error responses use a consistent JSON format:
 
 | Returns List (Filter & Search) | Step 1 (KRA PIN Validation) | Step 3 (PAYE Breakdown) | Submitted (Read-Only) |
 |---|---|---|---|
-| ![Returns List](docs/screenshots/Screenshot%202026-12-10%20145742.png) | ![Step 1 Details](docs/screenshots/Screenshot%202026-12-10%20145702.png) | ![Step 3 Summary](docs/screenshots/Screenshot%202026-12-10%20151214.png) | ![Submitted Detail](docs/screenshots/Screenshot%202026-12-10%20145644.png) |
+| ![Returns List](paye-return-helper/docs/screenshots/01_returns_list.png) | ![Step 1 Details](paye-return-helper/docs/screenshots/02_step1_validation.png) | ![Step 3 Summary](paye-return-helper/docs/screenshots/03_step3_summary.png) | ![Submitted Detail](paye-return-helper/docs/screenshots/04_submitted_readonly.png) |
 
 ---
 
 ## Assumptions
 
-1. **Simplified tax rules only:** Calculations strictly follow the exercise rules stored in `backend/tax_rules.json` (not real KRA statutory law).
+1. **Simplified tax rules only:** Calculations strictly follow the exercise rules stored in `paye-return-helper/backend/tax_rules.json` (not real KRA statutory law).
 2. **Gross salary of `0.00`:** SHIF still applies the `300.00` minimum per the rule (`2.75% of gross salary, minimum 300`), and taxable pay is clamped to `0.00` (`never below 0`), giving `0.00` PAYE.
 3. **Partial drafts:** Saving a draft at Step 1 requires valid `full_name`, `kra_pin`, and `month`, while `gross_salary` is optional (`null`). Submitting a return strictly requires `gross_salary` to be present and non-negative.
 4. **KRA PIN strict uppercase:** The backend enforces `^[AP][0-9]{9}[A-Z]$` strictly without silently rewriting invalid lowercase input; the mobile input enables uppercase keyboard capitalization for convenience while validating the same rule inline.
@@ -197,5 +197,5 @@ All error responses use a consistent JSON format:
 ## How I Worked
 
 - **Libraries used:** FastAPI, Uvicorn, Pydantic, Pytest, HTTPX, Python's standard `decimal` and `sqlite3` modules on the backend; Flutter Material widgets and the `http` package on mobile.
-- **Approach:** Kept tax rules in `backend/tax_rules.json`, added decimal calculation tests for the reference examples and band boundaries, then built the SQLite API and Flutter three-step flow.
+- **Approach:** Kept tax rules in `paye-return-helper/backend/tax_rules.json`, added decimal calculation tests for the reference examples and band boundaries, then built the SQLite API and Flutter three-step flow.
 - **Tools and verification:** Used official FastAPI and Flutter documentation. AI assistance helped with initial scaffolding, edge-case test ideas, and clarity review. The backend test suite passes; Flutter test execution on this machine was blocked by Windows Application Control preventing `flutter_tester.exe` from running.
