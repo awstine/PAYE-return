@@ -12,7 +12,10 @@ void main() {
       expect(validateKraPin(''), isNotNull);
       expect(validateKraPin('A12345'), isNotNull);
       expect(validateKraPin('B123456789C'), contains('A or P'));
-      expect(validateKraPin('A12345678XB'), contains('9 digits'));
+      expect(
+        validateKraPin('A12345678XB'),
+        contains('middle 9 characters'),
+      );
       expect(validateKraPin('A123456789b'), contains('capital letter'));
       expect(validateKraPin('a123456789B'), contains('A or P'));
     });

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:paye_return_helper/models/paye_return.dart';
 import 'package:paye_return_helper/screens/return_detail_screen.dart';
 import 'package:paye_return_helper/screens/return_form_screen.dart';
@@ -13,7 +15,10 @@ class FakeApiService extends ApiService {
   FakeApiService({
     this.itemsToReturn = const [],
     this.errorToThrow,
-  }) : super(baseUrl: 'http://localhost:8000');
+  }) : super(
+          baseUrl: 'http://localhost:8000',
+          client: MockClient((_) async => http.Response('{}', 200)),
+        );
 
   @override
   Future<List<PayeReturn>> listReturns({String? status, String? search}) async {
@@ -48,11 +53,12 @@ void main() {
 
     await tester.enterText(find.byKey(const Key('kraPinField')), 'B123456789C');
     await tester.pump();
-    expect(find.textContaining('A or P'), findsOneWidget);
+    const pinError = 'KRA PIN must start with capital A or P.';
+    expect(find.text(pinError), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('kraPinField')), 'A123456789B');
     await tester.pump();
-    expect(find.textContaining('A or P'), findsNothing);
+    expect(find.text(pinError), findsNothing);
   });
 
   testWidgets('ReturnDetailScreen shows read-only submitted breakdown',
