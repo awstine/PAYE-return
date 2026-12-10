@@ -1,0 +1,30 @@
+{
+  "nssf_rate": "0.06",
+  "nssf_cap": "4320.00",
+  "shif_rate": "0.0275",
+  "shif_min": "300.00",
+  "housing_levy_rate": "0.015",
+  "personal_relief": "2400.00",
+  "tax_bands": [
+    {
+      "limit": "24000.00",
+      "rate": "0.10"
+    },
+    {
+      "limit": "8333.00",
+      "rate": "0.25"
+    },
+    {
+      "limit": "467667.00",
+      "rate": "0.30"
+    },
+    {
+      "limit": "300000.00",
+      "rate": "0.325"
+    },
+    {
+      "limit": null,
+      "rate": "0.35"
+    }
+  ]
+}
