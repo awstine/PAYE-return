@@ -43,7 +43,7 @@ paye-return-helper/
 
 ## Prerequisites
 
-- **Backend:** Python 3.11+
+- **Backend:** Python 3.11–3.13 (the pinned dependencies have not been verified on Python 3.14+)
 - **Mobile:** Flutter SDK 3.22+ (Dart 3.3+) and an Android emulator or physical Android phone
 
 ---
@@ -52,12 +52,25 @@ paye-return-helper/
 
 ### 1. Backend API (FastAPI + SQLite)
 
+#### macOS / Linux
+
 ```bash
 cd backend
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+#### Windows PowerShell
+
+From the repository root, use Python 3.12 (or another supported version):
+
+```powershell
+cd backend
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 - API base URL on your machine: `http://localhost:8000`
@@ -68,15 +81,13 @@ uvicorn main:app --host 0.0.0.0 --port 8000 --reload
 
 ### 2. Mobile App (Flutter — Android)
 
-First-time setup inside `mobile/`:
+The Android project files are included in the repository. From the repository root, fetch packages and run the app:
 
 ```bash
 cd mobile
-flutter create . --platforms=android
 flutter pub get
+flutter run
 ```
-
-> `flutter create . --platforms=android` generates the Android Gradle wrapper matching your local Flutter SDK without overwriting `lib/`, `test/`, `pubspec.yaml`, or `android/app/src/main/AndroidManifest.xml`.
 
 #### Pointing the App at the Backend API
 
@@ -104,10 +115,18 @@ The API URL is configured in one place (`mobile/lib/config.dart`) and defaults t
 
 ## How to Run Tests (One Command)
 
-From the repository root:
+From the repository root, use the script for your shell:
+
+**macOS / Linux / Git Bash**
 
 ```bash
 ./run_tests.sh
+```
+
+**Windows PowerShell**
+
+```powershell
+.\run_tests.ps1
 ```
 
 This runs:
@@ -152,7 +171,7 @@ All error responses use a consistent JSON format:
 
 | Returns List (Filter & Search) | Step 1 (KRA PIN Validation) | Step 3 (PAYE Breakdown) | Submitted (Read-Only) |
 |---|---|---|---|
-| ![Returns List](docs/screenshots/01_returns_list.png) | ![Step 1 Details](docs/screenshots/02_step1_validation.png) | ![Step 3 Summary](docs/screenshots/03_step3_summary.png) | ![Submitted Detail](docs/screenshots/04_submitted_readonly.png) |
+| ![Returns List](docs/screenshots/Screenshot%202026-12-10%20145742.png) | ![Step 1 Details](docs/screenshots/Screenshot%202026-12-10%20145702.png) | ![Step 3 Summary](docs/screenshots/Screenshot%202026-12-10%20151214.png) | ![Submitted Detail](docs/screenshots/Screenshot%202026-12-10%20145644.png) |
 
 ---
 
@@ -179,8 +198,6 @@ All error responses use a consistent JSON format:
 
 ## How I Worked
 
-> Update this section in your own words before submitting so it accurately reflects the tools, libraries, and help you used.
-
 - **Libraries used:** FastAPI, Uvicorn, Pydantic, Pytest, HTTPX, Python's standard `decimal` and `sqlite3` modules on the backend; Flutter Material widgets and the `http` package on mobile.
-- **Approach:** Kept all tax rules isolated in `backend/tax_rules.json`, built and verified the exact decimal calculation unit tests first against the four reference examples and band boundaries, then wired the SQLite REST API and Flutter 3-step UI around it.
-- **AI & references:** Used official FastAPI/Flutter documentation and AI assistance for scaffolding, edge-case test ideas, and reviewing code clarity; reviewed, tested, and verified all calculations and flows manually.
+- **Approach:** Kept tax rules in `backend/tax_rules.json`, added decimal calculation tests for the reference examples and band boundaries, then built the SQLite API and Flutter three-step flow.
+- **Tools and verification:** Used official FastAPI and Flutter documentation. AI assistance helped with initial scaffolding, edge-case test ideas, and clarity review. The backend test suite passes; Flutter test execution on this machine was blocked by Windows Application Control preventing `flutter_tester.exe` from running.
